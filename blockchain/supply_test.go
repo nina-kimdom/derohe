@@ -19,14 +19,15 @@ package blockchain
 import "testing"
 import "github.com/deroproject/derohe/globals"
 
-
 func Test_Supply(t *testing.T) {
 
 	supply_at_0 := CalcBlockReward(0)
 
-	for i := uint64(0); i < 10; i++ {
+	total_supply := uint64(0)
+	for i := uint64(0); i < 14; i++ {
 		supply := CalcBlockReward(i * RewardReductionInterval)
-		t.Logf("Supply at height %d   %s", i*RewardReductionInterval, globals.FormatMoney(supply))
+		total_supply += supply * RewardReductionInterval
+		t.Logf("Supply at height %9d   %s Emission after %d years (%s)", i*RewardReductionInterval, globals.FormatMoney(supply), 4+i*4, globals.FormatMoney(total_supply))
 		if supply != supply_at_0>>i {
 			t.Errorf("supply not halvening as needed ")
 			return
